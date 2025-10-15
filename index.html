@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Proyecto Discapacidad Auditiva</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #009688;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      background-color: #004d40;
+    }
+
+    .menu button {
+      background-color: #004d40;
+      border: none;
+      color: white;
+      padding: 15px 30px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .menu button:hover {
+      background-color: #00796b;
+    }
+
+    .contenido {
+      display: none;
+      padding: 20px;
+    }
+
+    .activo {
+      display: block;
+    }
+
+    .circulo {
+      width: 150px;
+      height: 150px;
+      background-color: #009688;
+      border-radius: 50%;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+      font-size: 20px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .evaluacion input[type="number"] {
+      width: 60px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Proyecto para Personas con Discapacidad Auditiva</h1>
+</header>
+
+<div class="menu">
+  <button onclick="mostrarSeccion(0)">Nosotros</button>
+  <button onclick="mostrarSeccion(1)">Señas</button>
+  <button onclick="mostrarSeccion(2)">Juegos</button>
+  <button onclick="mostrarSeccion(3)">Evaluación</button>
+  <button onclick="mostrarSeccion(4)">Contacto</button>
+</div>
+
+<!-- SECCIÓN 1: NOSOTROS -->
+<div class="contenido activo">
+  <div class="circulo">Nosotros</div>
+  <p><strong>Objetivo:</strong> Brindar herramientas visuales y educativas para personas con discapacidad auditiva.</p>
+  <p><strong>Concepto:</strong> Enseñanza inclusiva por medio de señas y material visual.</p>
+  <p><strong>Misión:</strong> Incluir a personas con discapacidad auditiva en la educación digital.</p>
+  <p><strong>Visión:</strong> Ser una plataforma de referencia en educación inclusiva.</p>
+  <div>
+    <h3>Imagen ilustrativa:</h3>
+    <!-- Reemplaza con tu imagen -->
+    <img src="imagen-nosotros.jpg" alt="Imagen ilustrativa">
+  </div>
+  <h3>Ubicación en Google Maps:</h3>
+  <iframe src="https://www.google.com/maps?q=plan+3000&output=embed" width="100%" height="300" style="border:0;" allowfullscreen></iframe>
+</div>
+
+<!-- SECCIÓN 2: SEÑAS -->
+<div class="contenido">
+  <div class="circulo">Señas</div>
+  <h3>Abecedario en Señas (A - Z):</h3>
+  <!-- Aquí van las imágenes de señas de A a Z -->
+  <p>Ejemplo: <img src="abecedario/A.png" alt="Letra A"> ... hasta Z</p>
+
+  <h3>Saludos:</h3>
+  <p>Ejemplo: Hola, Buenos días, ¿Cómo estás? (con imágenes)</p>
+
+  <h3>Animales:</h3>
+  <p>Ejemplo: Perro, Gato, Pájaro (con imágenes)</p>
+
+  <h3>Números del 1 al 100:</h3>
+  <p>Ejemplo: <img src="numeros/1.png" alt="1"> ... hasta <img src="numeros/100.png" alt="100"></p>
+</div>
+
+<!-- SECCIÓN 3: JUEGOS -->
+<div class="contenido">
+  <div class="circulo">Juegos</div>
+  <h3>Juegos Educativos:</h3>
+  <ul>
+    <li>Empareja la letra con su seña</li>
+    <li>Memorama de animales</li>
+    <li>Selecciona el número correcto en seña</li>
+    <li>Arrastra y suelta saludos</li>
+  </ul>
+  <!-- Aquí puedes insertar juegos interactivos con JavaScript más adelante -->
+</div>
+
+<!-- SECCIÓN 4: EVALUACIÓN -->
+<div class="contenido">
+  <div class="circulo">Evaluación</div>
+  <h3>¿Cuánto aprendiste?</h3>
+  <p>Responde las preguntas según lo que has aprendido.</p>
+
+  <!-- Simulación de evaluación -->
+  <div class="evaluacion">
+    <label>Puntaje (de 0 a 100): </label>
+    <input type="number" id="puntaje" min="0" max="100">
+    <button onclick="mostrarResultado()">Ver Resultado</button>
+    <p id="resultado"></p>
+  </div>
+</div>
+
+<!-- SECCIÓN 5: CONTACTO -->
+<div class="contenido">
+  <div class="circulo">Contacto</div>
+  <p><strong>Dirección:</strong> Plan 3000, Santa Cruz, Bolivia</p>
+  <p><strong>Email:</strong> contacto@proyecto-señas.org</p>
+  <p><strong>Teléfono:</strong> +591 70000000</p>
+
+  <h3>Ubicación:</h3>
+  <iframe src="https://www.google.com/maps?q=plan+3000&output=embed" width="100%" height="300" style="border:0;" allowfullscreen></iframe>
+</div>
+
+<script>
+  const secciones = document.querySelectorAll('.contenido');
+
+  function mostrarSeccion(index) {
+    secciones.forEach((sec, i) => {
+      sec.classList.toggle('activo', i === index);
+    });
+  }
+
+  function mostrarResultado() {
+    const puntaje = document.getElementById("puntaje").value;
+    const resultado = document.getElementById("resultado");
+
+    if (puntaje >= 90) {
+      resultado.textContent = "¡Excelente aprendizaje!";
+    } else if (puntaje >= 70) {
+      resultado.textContent = "¡Muy bien! Aún puedes mejorar.";
+    } else if (puntaje >= 50) {
+      resultado.textContent = "Vas bien, pero repasa las señas.";
+    } else {
+      resultado.textContent = "Necesitas practicar más.";
+    }
+  }
+</script>
+
+</body>
+</html>
+
